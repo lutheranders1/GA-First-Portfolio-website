@@ -3,192 +3,234 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Luther Anderson — Data Analyst Portfolio</title>
-  <meta name="description" content="Portfolio of Luther Anderson — Data Analyst specializing in SQL, Python, Power BI, and Tableau." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <title>Luther Anderson — BI & Data Analyst</title>
+  <meta name="description" content="Senior Data Analyst specializing in forecasting, dashboards, and automation. SQL, Python, Power BI, Tableau." />
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
-  <!-- Skip link for a11y -->
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" role="banner">
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="#home">
-        <img src="Logo.png" alt="LA monogram logo" />
-        <span>Luther Anderson</span>
-      </a>
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" href="#">
+      <img src="Logo.png" />
+      <span>Luther Anderson</span>
+    </a>
 
-      <button class="nav__toggle" aria-expanded="false" aria-controls="navMenu" id="navToggle">
-        <span class="sr-only">Toggle navigation</span>
-        ☰
-      </button>
+    <button class="nav__toggle" id="navToggle">☰</button>
 
-      <ul class="nav__menu" id="navMenu">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#resume">Résumé</a></li>
-        <li><a href="#contact" class="btn btn--sm">Contact</a></li>
-        <li>
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
-        </li>
-      </ul>
-    </nav>
-  </header>
+    <ul class="nav__menu" id="navMenu">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact" class="btn btn--sm">Contact</a></li>
+      <li><button id="themeToggle">🌙</button></li>
+    </ul>
+  </nav>
+</header>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero container" id="home">
-      <div class="hero__copy">
-        <h1>Turning messy data into <span class="accent">decision-ready</span> insights.</h1>
-        <p>
-          I’m a Data Analyst focused on forecasting, customer segmentation, and automation.
-          I work across <strong>SQL</strong>, <strong>Python</strong>, <strong>Power BI</strong>, and <strong>Tableau</strong>
-          to ship dashboards and analysis that teams actually use.
-        </p>
+<main>
 
-        <div class="hero__cta">
-          <a class="btn" href="#projects">View Projects</a>
-          <a class="btn btn--ghost" href="#contact">Work with me</a>
-        </div>
+<!-- HERO -->
+<section class="hero container">
+  <div>
+    <h1>
+      Driving <span class="accent">data-driven decisions</span> through analytics, forecasting, and automation.
+    </h1>
 
-        <ul class="hero__metrics" aria-label="Impact metrics">
-          <li><span class="num" data-count="11">0</span> teams enabled</li>
-          <li><span class="num" data-count="250">0</span> days/year ops data tracked</li>
-          <li><span class="num" data-count="45">0</span> $/hr cost basis modeled</li>
-        </ul>
-      </div>
+    <p>
+      Senior Data Analyst with 6+ years delivering business intelligence solutions across utilities, logistics, and operations.
+      Specialized in SQL, Power BI, Tableau, and Python to transform complex datasets into actionable insights.
+    </p>
 
-      <figure class="hero__img">
-        <img src="luther-bio.jpg" alt="Portrait of Luther Anderson" />
-      </figure>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section container" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title" class="section__title">Skills & Tools</h2>
-      <p class="section__lede">Bread-and-butter analytics stack plus the things that make shipping faster.</p>
-
-      <div class="badges">
-        <span class="badge">SQL</span>
-        <span class="badge">Python</span>
-        <span class="badge">Pandas</span>
-        <span class="badge">Power BI</span>
-        <span class="badge">DAX</span>
-        <span class="badge">Tableau</span>
-        <span class="badge">Excel / Power Query</span>
-        <span class="badge">Git & GitHub</span>
-        <span class="badge">REST APIs</span>
-        <span class="badge">Statistical Modeling</span>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section container" id="projects" aria-labelledby="projects-title">
-      <div class="section__header">
-        <h2 id="projects-title" class="section__title">Projects</h2>
-        <p class="section__lede">Filter by tool or search by keyword. Click for a quick case summary.</p>
-      </div>
-
-      <div class="controls">
-        <div class="filters" id="filters">
-          <!-- JS will inject filter buttons from project tags -->
-        </div>
-
-        <label class="search">
-          <span class="sr-only">Search projects</span>
-          <input id="projectSearch" type="search" placeholder="Search (e.g., 'forecast', 'SQL', 'Tableau')" />
-        </label>
-      </div>
-
-      <div class="grid" id="projectGrid" role="list">
-        <!-- JS renders project cards here -->
-      </div>
-
-      <!-- Modal -->
-      <dialog id="projectModal" class="modal" aria-labelledby="modalTitle">
-        <button class="modal__close" id="modalClose" aria-label="Close">✕</button>
-        <div class="modal__content">
-          <h3 id="modalTitle"></h3>
-          <p class="modal__meta" id="modalMeta"></p>
-          <p id="modalDesc"></p>
-          <div class="modal__links" id="modalLinks"></div>
-          <div class="modal__shots" id="modalShots"></div>
-        </div>
-      </dialog>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section container" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" class="section__title">About</h2>
-      <div class="about">
-        <p>
-          I build reliable analytics for operations and customer teams—things like workforce trackers,
-          payment and billing insights, and retention forecasting. My work blends
-          <strong>data modeling</strong>, <strong>visualization</strong>, and <strong>process automation</strong>.
-        </p>
-        <p>
-          Recently, I’ve focused on improving cycle times with Power BI and Python, quantifying benefits,
-          and building trackers that hold up under real-world usage.
-        </p>
-      </div>
-    </section>
-
-    <!-- RESUME -->
-    <section class="section container" id="resume" aria-labelledby="resume-title">
-      <h2 id="resume-title" class="section__title">Résumé</h2>
-      <p class="section__lede">Quick highlights—full PDF below.</p>
-
-      <ul class="timeline">
-        <li>
-          <h3>PSEG Long Island — Senior Data Analyst</h3>
-          <p>Automation, dashboards, KPI development, and benefit quantification for operations initiatives.</p>
-        </li>
-        <li>
-          <h3>Amazon — Logistics Analytics</h3>
-          <p>Delivery Station analytics and process fixes that reduced time-to-resolution.</p>
-        </li>
-      </ul>
-
-      <div class="resume__cta">
-        <a class="btn" href="ScreenshotResume2.jpg" download>Download PDF</a>
-        <a class="btn btn--ghost" href="resume.html">View full résumé</a>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section container" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="section__title">Contact</h2>
-      <form class="contact" id="contactForm" action="mailto:lutheranders@gmail.com" method="post" enctype="text/plain">
-        <label>
-          <span>Name</span>
-          <input type="text" name="name" required />
-        </label>
-        <label>
-          <span>Email</span>
-          <input type="email" name="email" required />
-        </label>
-        <label class="full">
-          <span>Message</span>
-          <textarea name="message" rows="5" required></textarea>
-        </label>
-        <button class="btn" type="submit">Send</button>
-        <p class="form__note">Prefer email? <a href="mailto:lutheranders@gmail.com">lutheranders@gmail.com</a></p>
-      </form>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer__inner">
-      <small>© <span id="year"></span> Luther Anderson</small>
-      <a class="footer__gh" href="https://github.com/lutheranders1" target="_blank" rel="noopener">GitHub</a>
-      <a class="footer__li" href="https://www.linkedin.com/in/luther-andrew-anderson-b6754663/" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="hero__cta">
+      <a class="btn" href="#projects">View Projects</a>
+      <a class="btn btn--ghost" href="#contact">Hire Me</a>
     </div>
-  </footer>
 
-  <script src="script.js" defer></script>
+    <ul class="hero__metrics">
+      <li><span class="num" data-count="20000">0</span> hrs automated annually</li>
+      <li><span class="num" data-count="3800000">0</span> $ savings influenced</li>
+      <li><span class="num" data-count="15">0</span> enterprise dashboards built</li>
+    </ul>
+  </div>
+
+  <div>
+    <img src="luther-bio.jpg" style="border-radius:14px;" />
+  </div>
+</section>
+
+<!-- KPI STRIP -->
+<section class="section container">
+  <h2 class="section__title">Impact Snapshot</h2>
+
+  <div class="grid">
+    <div class="card"><h3>Cycle Time Improvement</h3><p>↓ 15%</p></div>
+    <div class="card"><h3>Manual Work Reduced</h3><p>60%</p></div>
+    <div class="card"><h3>Customer Satisfaction</h3><p>+10%</p></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section container" id="projects">
+  <h2 class="section__title">Featured Analytics Projects</h2>
+
+  <div class="controls">
+    <div id="filters"></div>
+    <input id="projectSearch" type="search" placeholder="Search projects..." />
+  </div>
+
+  <div id="projectGrid" class="grid"></div>
+
+  <dialog id="projectModal" class="modal">
+    <button id="modalClose">✕</button>
+    <h3 id="modalTitle"></h3>
+    <p id="modalMeta"></p>
+    <p id="modalDesc"></p>
+    <div id="modalLinks"></div>
+    <div id="modalShots"></div>
+  </dialog>
+</section>
+
+<!-- SKILLS -->
+<section class="section container" id="skills">
+  <h2 class="section__title">Technical Expertise</h2>
+
+  <div class="badges">
+    <span class="badge">SQL</span>
+    <span class="badge">Python</span>
+    <span class="badge">Power BI</span>
+    <span class="badge">Tableau</span>
+    <span class="badge">DAX</span>
+    <span class="badge">Excel / Power Query</span>
+    <span class="badge">Snowflake</span>
+    <span class="badge">AWS Redshift</span>
+    <span class="badge">Salesforce</span>
+    <span class="badge">Power Automate</span>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section container" id="experience">
+  <h2 class="section__title">Professional Experience</h2>
+
+  <div class="timeline">
+
+    <div>
+      <h3>PSEG Long Island — Senior Data Analyst</h3>
+      <p>
+        Built 15+ enterprise dashboards improving operational visibility by 75%.  
+        Automated reporting workflows saving 20,000+ hours annually.  
+        Delivered predictive models improving forecasting accuracy by 15%.  
+      </p>
+    </div>
+
+    <div>
+      <h3>Amazon Logistics — Area Manager (Analytics)</h3>
+      <p>
+        Improved on-time dispatch from 92% → 98%.  
+        Reduced cost per package by 12% through optimization.  
+        Increased productivity (UPH) by 15%.
+      </p>
+    </div>
+
+    <div>
+      <h3>SunPower — Escalation Specialist</h3>
+      <p>
+        Reduced escalation resolution time by 20% and improved customer satisfaction through data-driven analysis.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section container" id="contact">
+  <h2 class="section__title">Contact</h2>
+
+  <form action="mailto:lutheranders@gmail.com" method="post">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" placeholder="Your Email" required />
+    <textarea name="message" placeholder="Message"></textarea>
+    <button class="btn">Send</button>
+  </form>
+
+  <p>
+    Email: lutheranders@gmail.com  
+    <br>
+    <a href="https://github.com/lutheranders1">GitHub</a> |
+    <a href="https://www.linkedin.com/in/luther-andrew-anderson-b6754663/">LinkedIn</a>
+  </p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    © <span id="year"></span> Luther Anderson
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+/* ===== UPDATED PROJECT DATA ===== */
+const PROJECTS = [
+{
+title: 'Field Operations Dashboard',
+thumb: 'TabDash.PNG',
+tags: ['Power BI','SQL'],
+role: 'Senior Data Analyst',
+year: 2025,
+blurb: 'Operational KPI dashboard for workforce performance.',
+details: `
+Built Power BI dashboards tracking technician productivity, cycle time, and job completion.
+
+IMPACT:
+• Reduced cycle time by 15%
+• Improved workforce planning
+• Enabled executive KPI visibility
+`,
+shots: ['TabDash1.PNG','TabDash2.PNG']
+},
+
+{
+title: 'Automation & Reporting System',
+thumb: 'Screenshot 2022-04-19 194732.png',
+tags: ['SQL','Automation'],
+role: 'Data Analyst',
+year: 2025,
+blurb: 'Automated reporting workflows and dashboards.',
+details: `
+Automated SQL-based reporting pipelines and Power Automate workflows.
+
+IMPACT:
+• Saved 20,000+ hours annually
+• Reduced manual reporting by 60%
+`,
+shots: []
+},
+
+{
+title: 'Customer Segmentation Model',
+thumb: 'ScreenshotResume.jpg',
+tags: ['Python','Analytics'],
+role: 'Data Analyst',
+year: 2025,
+blurb: 'Customer segmentation for retention insights.',
+details: `
+Built predictive segmentation model using Python.
+
+IMPACT:
+• Improved retention targeting
+• Supported $3.8M in cost savings
+`,
+shots: []
+}
+];
+</script>
+
 </body>
 </html>
