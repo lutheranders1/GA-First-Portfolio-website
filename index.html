@@ -1,236 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Luther Anderson — BI & Data Analyst</title>
-  <meta name="description" content="Senior Data Analyst specializing in forecasting, dashboards, and automation. SQL, Python, Power BI, Tableau." />
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luther Anderson — Software Engineer, Data &amp; Business Analyst</title>
+<meta name="description" content="Explore Luther Anderson’s interactive case studies in full-stack development, business analysis, and data analytics. Based in New York City.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script>try { if (localStorage.getItem('la-color')==='dark') document.documentElement.dataset.theme='dark'; }catch{}</script>
+<script defer src="./icons.js"></script>
+<script defer src="./terrain.js"></script>
+<script defer src="./projects.js"></script>
+<script defer src="./main.js"></script>
 </head>
-
 <body>
-
-<header class="site-header">
-  <nav class="nav container">
-    <a class="brand" href="#">
-      <img src="Logo.png" />
-      <span>Luther Anderson</span>
-    </a>
-
-    <button class="nav__toggle" id="navToggle">☰</button>
-
-    <ul class="nav__menu" id="navMenu">
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact" class="btn btn--sm">Contact</a></li>
-      <li><button id="themeToggle">🌙</button></li>
-    </ul>
-  </nav>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#home" aria-label="Luther Anderson home"><svg viewBox="0 0 56 32" fill="currentColor" aria-hidden="true"><path d="M1 2h7.4v21.2h10.4L15.4 30H1zM17.5 30 29.4 2h7.7l12 28h-8l-7.9-19.6L25.3 30z"/><circle fill="var(--blue)" cx="52" cy="26.6" r="3.4"/></svg></a>
+    <nav id="nav" aria-label="Primary">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a>
+    </nav>
+    <div class="right">
+      <a class="social" href="https://github.com/lutheranders1" aria-label="GitHub profile" target="_blank" rel="noopener" data-icon="Github"></a>
+      <a class="social" href="https://www.linkedin.com/in/luther-andrew-anderson-b6754663/" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-icon="Linkedin"></a>
+      <button id="theme" aria-label="Switch to dark mode" data-icon="Moon"></button>
+      <a class="btn black" href="#contact">Get in touch <i data-icon="Mail"></i></a>
+      <button id="mobile" aria-expanded="false" aria-label="Open navigation" aria-controls="nav" data-icon="Menu"></button>
+    </div>
+  </div>
 </header>
-
-<main>
-
-<!-- HERO -->
-<section class="hero container">
-  <div>
-    <h1>
-      Driving <span class="accent">data-driven decisions</span> through analytics, forecasting, and automation.
-    </h1>
-
-    <p>
-      Senior Data Analyst with 6+ years delivering business intelligence solutions across utilities, logistics, and operations.
-      Specialized in SQL, Power BI, Tableau, and Python to transform complex datasets into actionable insights.
-    </p>
-
-    <div class="hero__cta">
-      <a class="btn" href="#projects">View Projects</a>
-      <a class="btn btn--ghost" href="#contact">Hire Me</a>
+<main id="main">
+<section id="home" aria-label="Introduction">
+ <div class="wrap hero">
+  <div class="intro">
+    <div class="location"><i data-icon="MapPin"></i>New York, NY</div>
+    <h1>Luther Anderson<span>.</span></h1>
+    <p class="role">Software Engineer &amp; Data Analyst</p>
+    <p class="lead">I help teams plan staffing and dispatch at PSEG Long Island. I also build full-stack apps, from an online store to a film journal.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#work"><i data-icon="LayoutGrid"></i>Explore work</a>
+      <a class="btn outline" href="assets/Luther-Anderson-Resume.pdf" download><i data-icon="FileText"></i>Download résumé</a>
     </div>
-
-    <ul class="hero__metrics">
-      <li><span class="num" data-count="20000">0</span> hrs automated annually</li>
-      <li><span class="num" data-count="3800000">0</span> $ savings influenced</li>
-      <li><span class="num" data-count="15">0</span> enterprise dashboards built</li>
-    </ul>
   </div>
-
-  <div>
-    <img src="luther-bio.jpg" style="border-radius:14px;" />
+  <div class="art" aria-label="Interactive landscape of my work" role="group">
+    <canvas id="land" aria-hidden="true"></canvas>
+    <button class="point code" data-filter="software" aria-label="Explore software engineering" data-title="Software engineering"><i data-icon="CodeXml"></i></button>
+    <button class="point data" data-filter="data" aria-label="Explore data analytics" data-title="Data analytics"><i data-icon="ChartNoAxesColumn"></i></button>
+    <button class="point biz" data-filter="business" aria-label="Explore business analysis" data-title="Business analysis"><i data-icon="Workflow"></i></button>
+    <button id="motion" title="Pause animation" aria-label="Pause animation" data-icon="Pause"></button>
   </div>
+ </div>
 </section>
-
-<!-- KPI STRIP -->
-<section class="section container">
-  <h2 class="section__title">Impact Snapshot</h2>
-
-  <div class="grid">
-    <div class="card"><h3>Cycle Time Improvement</h3><p>↓ 15%</p></div>
-    <div class="card"><h3>Manual Work Reduced</h3><p>60%</p></div>
-    <div class="card"><h3>Customer Satisfaction</h3><p>+10%</p></div>
+<section id="work" class="wrap section">
+  <div class="sectionhead"><h2>Selected work<span>.</span></h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button data-filter="all" aria-pressed="true">All work</button>
+      <button data-filter="software" aria-pressed="false">Software</button>
+      <button data-filter="data" aria-pressed="false">Data analytics</button>
+      <button data-filter="business" aria-pressed="false">Business analysis</button>
+    </div>
   </div>
+  <div class="grid" id="cards"></div>
+  <p class="sr" id="status" role="status"></p>
+  <noscript>JavaScript is needed for the interactive projects. <a href="https://github.com/lutheranders1">Browse my code on GitHub</a>.</noscript>
+  <button class="btn outline" id="more">Show more projects <i data-icon="Plus"></i></button>
 </section>
-
-<!-- PROJECTS -->
-<section class="section container" id="projects">
-  <h2 class="section__title">Featured Analytics Projects</h2>
-
-  <div class="controls">
-    <div id="filters"></div>
-    <input id="projectSearch" type="search" placeholder="Search projects..." />
-  </div>
-
-  <div id="projectGrid" class="grid"></div>
-
-  <dialog id="projectModal" class="modal">
-    <button id="modalClose">✕</button>
-    <h3 id="modalTitle"></h3>
-    <p id="modalMeta"></p>
-    <p id="modalDesc"></p>
-    <div id="modalLinks"></div>
-    <div id="modalShots"></div>
-  </dialog>
-</section>
-
-<!-- SKILLS -->
-<section class="section container" id="skills">
-  <h2 class="section__title">Technical Expertise</h2>
-
-  <div class="badges">
-    <span class="badge">SQL</span>
-    <span class="badge">Python</span>
-    <span class="badge">Power BI</span>
-    <span class="badge">Tableau</span>
-    <span class="badge">DAX</span>
-    <span class="badge">Excel / Power Query</span>
-    <span class="badge">Snowflake</span>
-    <span class="badge">AWS Redshift</span>
-    <span class="badge">Salesforce</span>
-    <span class="badge">Power Automate</span>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="section container" id="experience">
-  <h2 class="section__title">Professional Experience</h2>
-
+<section id="experience" class="wrap section split">
+  <div><h2>Experience<span>.</span></h2><a href="assets/Luther-Anderson-Resume.pdf" class="textlink" target="_blank" rel="noopener"><i data-icon="FileText"></i>View résumé</a></div>
   <div class="timeline">
-
-    <div>
-      <h3>PSEG Long Island — Senior Data Analyst</h3>
-      <p>
-        Built 15+ enterprise dashboards improving operational visibility by 75%.  
-        Automated reporting workflows saving 20,000+ hours annually.  
-        Delivered predictive models improving forecasting accuracy by 15%.  
-      </p>
-    </div>
-
-    <div>
-      <h3>Amazon Logistics — Area Manager (Analytics)</h3>
-      <p>
-        Improved on-time dispatch from 92% → 98%.  
-        Reduced cost per package by 12% through optimization.  
-        Increased productivity (UPH) by 15%.
-      </p>
-    </div>
-
-    <div>
-      <h3>SunPower — Escalation Specialist</h3>
-      <p>
-        Reduced escalation resolution time by 20% and improved customer satisfaction through data-driven analysis.
-      </p>
-    </div>
-
+    <details open>
+      <summary><span><strong>PSEG Long Island</strong>Senior Analyst, Work Planning, Meter Schedule &amp; Dispatch</span><time>2023 – Present</time><i data-icon="Plus"></i></summary>
+      <div class="story"><p>I work with field managers, dispatchers and data engineers to turn service records into staffing plans and reporting tools. My work ranges from finding a 22,000-job discrepancy in historical counts to modeling the cost of a new dispatch system.</p><p>I also write reporting guides and train supervisors to investigate changes in performance on their own.</p><button data-open="counts" class="textlink">Explore the data quality case study</button></div>
+    </details>
+    <details>
+      <summary><span><strong>SunPower</strong>Escalation Specialist</span><time>2021 – 2022</time><i data-icon="Plus"></i></summary>
+      <div class="story"><p>I investigated billing discrepancies and project delays with engineering, finance and operations. Tracking repeat issues and improving follow-up helped cut average resolution time by 20%.</p></div>
+    </details>
+    <details>
+      <summary><span><strong>Amazon Logistics</strong>Area Manager, Analytics</span><time>2020 – 2022</time><i data-icon="Plus"></i></summary>
+      <div class="story"><p>I managed shifts of 60–90 employees, using package volumes and staffing data to move people where they were needed. On-time dispatch rose from 92% to 98%. We also raised units per hour by 15% and lowered cost per package by 8–12%.</p></div>
+    </details>
   </div>
 </section>
-
-<!-- CONTACT -->
-<section class="section container" id="contact">
-  <h2 class="section__title">Contact</h2>
-
-  <form action="mailto:lutheranders@gmail.com" method="post">
-    <input type="text" name="name" placeholder="Your Name" required />
-    <input type="email" name="email" placeholder="Your Email" required />
-    <textarea name="message" placeholder="Message"></textarea>
-    <button class="btn">Send</button>
-  </form>
-
-  <p>
-    Email: lutheranders@gmail.com  
-    <br>
-    <a href="https://github.com/lutheranders1">GitHub</a> |
-    <a href="https://www.linkedin.com/in/luther-andrew-anderson-b6754663/">LinkedIn</a>
-  </p>
+<section class="wrap section about" id="about">
+ <img src="assets/luther.jpg" loading="lazy" width="1064" height="1215" alt="Black and white portrait of Luther Anderson">
+ <div>
+   <h2>About me<span>.</span></h2>
+   <p>I used to run shifts at Amazon. When deliveries fell behind, I needed to know where the bottleneck was and who could help. That’s still how I approach a dashboard or a piece of software. What can someone do with it when they have five minutes to make a decision?</p>
+   <p>Today I work in utility operations in New York and build web apps outside of work. My training spans statistics, business, economics and software engineering. Away from the screen, I’m usually looking for good coffee or a great comedy set.</p>
+   <div class="skills" id="skills">
+     <details open><summary>Software engineering<i data-icon="Plus"></i></summary><p>JavaScript, React, Redux, Node.js, Express, Django, REST APIs, MongoDB, PostgreSQL, Git</p></details>
+     <details><summary>Data analytics<i data-icon="Plus"></i></summary><p>SQL, Python, pandas, Tableau, Power BI, QGIS, Oracle, Amazon Redshift, S3, Parquet, Starburst</p></details>
+     <details><summary>Business analysis<i data-icon="Plus"></i></summary><p>Workforce forecasting, financial modeling, KPI design, requirements, testing, Power Query, VBA, Power Automate</p></details>
+     <details><summary>Education &amp; training<i data-icon="Plus"></i></summary><p>MA in Economics, City College of New York (in progress)<br>MS in Systems Engineering and Statistics, University of Tennessee<br>MBA, Carson-Newman University<br>BSc, University of the West Indies<br>Software Engineering, General Assembly</p></details>
+   </div>
+ </div>
 </section>
-
 </main>
-
-<footer class="site-footer">
-  <div class="container">
-    © <span id="year"></span> Luther Anderson
+<footer id="contact">
+ <div class="wrap">
+  <h2>Get in touch<span>.</span></h2>
+  <p>Have a role or a project in mind? I’d love to hear about it.</p>
+  <div class="contactbar"><a href="mailto:lutheranders@gmail.com">lutheranders@gmail.com</a><button id="copy" data-icon="Copy" aria-label="Copy email address"></button><span role="status" id="copied"></span></div>
+  <div class="foot"><small>© <span id="year"></span> Luther Anderson</small>
+    <a href="https://github.com/lutheranders1" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/luther-andrew-anderson-b6754663/" target="_blank" rel="noopener">LinkedIn</a><a href="#home">Back to top</a>
   </div>
+ </div>
 </footer>
-
-<script src="script.js"></script>
-
-<script>
-/* ===== UPDATED PROJECT DATA ===== */
-const PROJECTS = [
-{
-title: 'Field Operations Dashboard',
-thumb: 'TabDash.PNG',
-tags: ['Power BI','SQL'],
-role: 'Senior Data Analyst',
-year: 2025,
-blurb: 'Operational KPI dashboard for workforce performance.',
-details: `
-Built Power BI dashboards tracking technician productivity, cycle time, and job completion.
-
-IMPACT:
-• Reduced cycle time by 15%
-• Improved workforce planning
-• Enabled executive KPI visibility
-`,
-shots: ['TabDash1.PNG','TabDash2.PNG']
-},
-
-{
-title: 'Automation & Reporting System',
-thumb: 'Screenshot 2022-04-19 194732.png',
-tags: ['SQL','Automation'],
-role: 'Data Analyst',
-year: 2025,
-blurb: 'Automated reporting workflows and dashboards.',
-details: `
-Automated SQL-based reporting pipelines and Power Automate workflows.
-
-IMPACT:
-• Saved 20,000+ hours annually
-• Reduced manual reporting by 60%
-`,
-shots: []
-},
-
-{
-title: 'Customer Segmentation Model',
-thumb: 'ScreenshotResume.jpg',
-tags: ['Python','Analytics'],
-role: 'Data Analyst',
-year: 2025,
-blurb: 'Customer segmentation for retention insights.',
-details: `
-Built predictive segmentation model using Python.
-
-IMPACT:
-• Improved retention targeting
-• Supported $3.8M in cost savings
-`,
-shots: []
-}
-];
-</script>
-
+<dialog id="detail" aria-labelledby="caseTitle"><div class="inside"><div class="caseTop"><span id="category"></span><button id="close" aria-label="Close case study" data-icon="X" autofocus></button></div><div id="detailbody"></div></div></dialog>
 </body>
 </html>
